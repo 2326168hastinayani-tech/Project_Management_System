@@ -1,0 +1,240 @@
+
+# 1. CREATE PROJECT + INITIAL COMMIT
+
+mkdir Project_Management_System
+cd Project_Management_System
+
+git init
+git branch -M main
+
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list
+
+# Create files (Git Bash)
+touch index.html style.css script.js README.md .gitignore
+
+# Open project in VS Code
+code .
+
+ls -a
+git status
+
+# Add project code in files first
+
+git add .
+git commit -m "Initial project setup"
+
+git log --oneline
+
+
+
+# 2. README.md AND .gitignore
+
+# README.md
+# Project Management System
+# Features: Add, Search, Update, Delete Projects/Tasks
+# Technology: HTML, CSS, JavaScript
+
+# .gitignore
+# Add these rules in .gitignore:
+# node_modules/
+# .env
+# *.log
+# dist/
+
+
+# 3. CREATE BRANCHES
+
+git branch develop
+git switch develop
+
+git branch feature/add-project
+git branch feature/task-management
+
+git branch
+
+# 4. ADD PROJECT FEATURE
+
+
+git switch feature/add-project
+
+# Edit project files in VS Code
+
+git status
+git add .
+git commit -m "Add project module"
+
+
+# 5. ADD TASK MANAGEMENT FEATURE
+
+
+git switch feature/task-management
+
+# Edit project files in VS Code
+
+git status
+git add .
+git commit -m "Add task management module"
+
+
+
+# 6. MERGE FEATURES
+
+git switch develop
+
+git merge feature/add-project
+git merge feature/task-management
+
+git switch main
+git merge develop
+
+git log --oneline --graph --all
+
+
+# 7. GITHUB REPOSITORY + PUSH
+
+# First create an EMPTY repository on GitHub
+
+git remote add origin https://github.com/USERNAME/Project_Management_System.git
+
+git remote -v
+
+git push -u origin main
+git push -u origin develop
+git push --all origin
+
+
+
+# 8. CLONE / DOWNLOAD REPOSITORY
+
+git clone https://github.com/USERNAME/Project_Management_System.git
+
+cd Project_Management_System
+
+# Get latest changes
+git pull origin main
+
+
+
+# 9. FETCH / PULL / PUSH
+
+
+git fetch origin
+git pull origin main
+git push origin main
+
+
+ 
+# 10. CREATE FEATURE BRANCH + PR
+
+
+git switch main
+git switch -c feature/pr-demo
+
+# Create or edit file
+echo "PR Demo" > pr-demo.html
+
+git add .
+git commit -m "Add PR demo"
+
+git push -u origin feature/pr-demo
+
+# GitHub Website:
+# Pull requests > New pull request
+# Base: main
+# Compare: feature/pr-demo
+# Create pull request
+
+
+
+# 11. MERGE CONFLICT
+
+git status
+
+# Open conflicted file in VS Code
+# Remove these markers:
+# <<<<<<<
+# =======
+# >>>>>>>
+
+# Keep correct code and save file
+
+git add .
+git commit -m "Resolve merge conflict"
+
+# Cancel ongoing merge if required
+git merge --abort
+
+
+
+# 12. GITIGNORE - STOP TRACKING FILE
+
+# First add filename/pattern in .gitignore
+
+git status
+git add .gitignore
+git rm --cached .env
+git commit -m "Update gitignore"
+
+
+# 13. TAGS / RELEASE VERSIONS
+
+
+git tag v1.0
+
+git tag -a v2.0 -m "Version 2.0"
+
+git tag v3.0 COMMIT_ID
+
+git tag
+git show v2.0
+
+git push origin v1.0
+git push origin --tags
+
+git tag -d v1.0
+git push origin --delete v1.0
+
+
+
+# 14. TRACK & INSPECT CHANGES
+
+git status
+git add .
+git commit -m "Update project"
+
+git log
+git log --oneline
+git show COMMIT_ID
+
+git diff
+git diff --staged
+git diff COMMIT_ID1 COMMIT_ID2
+
+git log --author="Your Name"
+git log --stat
+git log --graph --oneline
+
+
+
+# 15. BRANCH MANAGEMENT
+
+
+git branch
+git switch main
+git switch develop
+
+git branch -d feature/add-project
+
+git branch -D feature/add-project
+
+
+
+# 16. FINAL PRACTICAL CHECK
+
+
+git status
+git branch
+git remote -v
+git log --oneline --graph --all
